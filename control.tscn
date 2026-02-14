@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://ol0h4ho2x6vn"]
+
+[ext_resource type="Script" uid="uid://do0hhqnvevkfy" path="res://control.tscn.gd" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://baw15ovqiov0n" path="res://player_stats.gd" id="1_62e2m"]
+[ext_resource type="Script" uid="uid://cww8uclfrgk4f" path="res://battle.gd" id="1_qtu10"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62e2m"]
+bg_color = Color(0, 0.5746839, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtu10"]
+bg_color = Color(0.0041696634, 0.16922614, 0.76197445, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
+bg_color = Color(0.67945945, 0.65157276, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbped"]
+bg_color = Color(0.9647059, 0.105882354, 0.13725491, 1)
+
+[node name="Control" type="Control" unique_id=68031066]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Battle" type="Node" parent="." unique_id=692473479]
+script = ExtResource("1_qtu10")
+
+[node name="PlayerStatContainer" type="MarginContainer" parent="." unique_id=388145315]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -581.0
+offset_top = -252.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PlayerStats" type="VBoxContainer" parent="PlayerStatContainer" unique_id=198937042]
+layout_mode = 2
+script = ExtResource("1_62e2m")
+
+[node name="HpBar" type="ProgressBar" parent="PlayerStatContainer/PlayerStats" unique_id=1657703549]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_62e2m")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_0fbet")
+
+[node name="HpLabel" type="Label" parent="PlayerStatContainer/PlayerStats/HpBar" unique_id=552020321]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="MpBar" type="ProgressBar" parent="PlayerStatContainer/PlayerStats" unique_id=308434545]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_qtu10")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_0fbet")
+
+[node name="MpLabel" type="Label" parent="PlayerStatContainer/PlayerStats/MpBar" unique_id=322075946]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="TpBar" type="ProgressBar" parent="PlayerStatContainer/PlayerStats" unique_id=1714842118]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_ee4bf")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_0fbet")
+
+[node name="TpLabel" type="Label" parent="PlayerStatContainer/PlayerStats/TpBar" unique_id=1926729780]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="AutoAttack" type="ProgressBar" parent="PlayerStatContainer/PlayerStats" unique_id=932171678]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_kbped")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_0fbet")
+
+[node name="EnemyStatContainer" type="MarginContainer" parent="." unique_id=616513488]
+layout_mode = 1
+offset_right = 539.0
+offset_bottom = 252.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="EnemyStats" type="VBoxContainer" parent="EnemyStatContainer" unique_id=1789451652]
+layout_mode = 2
+script = ExtResource("1_62e2m")
+
+[node name="HpBar" type="ProgressBar" parent="EnemyStatContainer/EnemyStats" unique_id=880003228]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_62e2m")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_0fbet")
+
+[node name="HpLabel" type="Label" parent="EnemyStatContainer/EnemyStats/HpBar" unique_id=2092948716]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="AutoAttack" type="ProgressBar" parent="EnemyStatContainer/EnemyStats" unique_id=1482973167]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_kbped")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_0fbet")
+
+[connection signal="enemy_health_change" from="Battle" to="EnemyStatContainer/EnemyStats" method="_on_battle_enemy_health_change"]
+[connection signal="player_attack_progress_updated" from="Battle" to="PlayerStatContainer/PlayerStats" method="_on_battle_player_attack_progress_updated"]
+[connection signal="player_attack_progress_updated" from="Battle" to="PlayerStatContainer/PlayerStats/AutoAttack" method="_on_battle_player_attack_progress_updated"]
+[connection signal="player_health_change" from="Battle" to="PlayerStatContainer/PlayerStats" method="_on_battle_player_health_change"]
+[connection signal="player_tp_change" from="Battle" to="PlayerStatContainer/PlayerStats" method="_on_battle_player_tp_change"]
